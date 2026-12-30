@@ -238,6 +238,66 @@ body.viewing dialog[open]{display:block;position:fixed;left:50%;top:50%;margin:0
 }
 @media(max-width:373px){.place{grid-template-columns:28% 1fr}.placecopy{padding:13px 10px 10px}.place .pick{font-size:13px;padding:5px 7px}.place summary{font-size:13px}.placeTitle h4{font-size:18px}.hero .buttons{gap:7px}.hero .buttons a{font-size:13px}}
 @media print{.segment,.place,.visual,.placeImg,.candidates,.hero,.route,.sleep{display:block}.visual,.albumFilters,.sleep .shot,.pick,.js,.guidebar .textLink,.heroPic,.place summary,#album{display:none!important}.place{break-inside:avoid;margin:10px 0}.placecopy>p{min-height:0}.segment{break-before:auto}.placecopy{padding:10px}.route{break-before:page}.mapbook{break-before:page}.placefoot{padding:0;margin:0;border:0}.sleep,.finish{padding:12px}.sleep h3,.sleep p,.finish p,.finish strong{color:#102c29}}
+
+/* Touch-friendly cards and photo viewer */
+.visual[data-pages] .placeImg,#photoStage{
+  touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;
+  -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent
+}
+.visual img,#photoStage img{pointer-events:none;-webkit-user-drag:none;user-select:none}
+.visual[data-pages] .photoCount{display:none}
+.cardTurn{
+  position:absolute;z-index:3;top:4px;right:5px;min-width:72px;min-height:46px;
+  display:flex;align-items:center;justify-content:center;color:white;
+  -webkit-tap-highlight-color:transparent
+}
+.cardTurn span{
+  background:#0b2423db;border:1px solid #fffc;border-radius:22px;
+  font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center;
+  font-variant-numeric:tabular-nums;min-width:68px;min-height:32px;gap:6px;padding:0 8px
+}
+.cardTurn span:after{content:"›";font:22px/1 Georgia,serif;margin-top:-2px}
+.cardTurn:active span,.cardTurn:hover span{background:#166c63}
+#viewer{max-height:94vh;max-height:94dvh;width:min(740px,96vw);max-width:96vw;background:#102e2e;color:#fff;overflow:auto;overscroll-behavior:contain;padding:0}
+#viewer[open]{display:block}
+#viewer .bigpic{position:relative;display:block;width:100%;background:#071a1b}
+#viewer .close{display:flex;align-items:center;justify-content:center;width:46px;height:46px;top:9px;right:9px;background:#122724dc;line-height:1}
+#photoStage{position:relative;width:100%;height:60vh;height:60dvh;max-height:680px;cursor:pointer;overflow:hidden}
+#photoStage #large{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;min-width:0}
+#loadInfo{position:absolute;bottom:7px;right:8px;color:#fff;background:#112c2bd9;border-radius:16px;padding:3px 10px;font-size:12px;pointer-events:none}
+#loadInfo:empty{display:none}
+.flipbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 16px}
+.flipbar button{border:1px solid #83a5a0;border-radius:24px;padding:0 16px;min-width:90px;height:46px;color:white;font-size:16px;line-height:1.2;display:flex;align-items:center;justify-content:center;gap:8px;background:#214845;touch-action:manipulation}
+.flipbar button:active,.flipbar button:hover{background:#30605c}
+.flipbar button span{font:24px/1 Georgia,serif;transform:translateY(-1px)}
+#position{text-align:center;font-size:15px;line-height:1.4;font-variant-numeric:tabular-nums}
+#position small{font-size:12px;display:block;color:#c0d7d3}
+#filmstrip{display:flex;overflow-x:auto;overscroll-behavior-x:contain;gap:7px;padding:0 14px 4px;scrollbar-width:thin;scrollbar-color:#64918b transparent;touch-action:pan-x pan-y pinch-zoom}
+#filmstrip button{box-sizing:border-box;background:transparent;width:58px;height:53px;flex:none;padding:2px;border:2px solid transparent;border-radius:9px;overflow:hidden;opacity:.68}
+#filmstrip button:first-child{margin-left:auto}
+#filmstrip button:last-child{margin-right:auto}
+#filmstrip button[aria-current=true]{border-color:#ffd092;opacity:1}
+#filmstrip img{display:block;width:100%;height:100%;border-radius:4px;object-fit:cover;pointer-events:none}
+#viewer #credit{padding:7px 17px max(15px,env(safe-area-inset-bottom,0px));font-size:14px;line-height:1.55}
+#credit strong{display:block;font-size:17px;margin:0 0 3px}
+#credit small a{display:inline-block;margin:3px 0 0;color:#ffcd9d}
+@media(max-width:720px){
+ .cardTurn{top:1px;right:auto;left:2px;min-width:min(76px,96%);width:auto}
+ .cardTurn span{min-width:63px;padding:0 6px;font-size:13px}
+ #photoStage{height:53vh;height:53dvh}
+ #viewer .flipbar{padding:10px 12px}
+ #viewer .flipbar button{min-width:82px;padding:0 11px;font-size:15px;gap:6px}
+ #viewer #filmstrip{padding-inline:10px;gap:5px}
+ #filmstrip button{width:50px;height:49px}
+ #viewer #credit{padding:8px 15px max(15px,env(safe-area-inset-bottom,0px))}
+}
+@media(max-height:600px) and (orientation:landscape){
+ #viewer{max-height:96vh;max-height:96dvh}
+ #photoStage{height:60vh;height:60dvh}
+ #viewer .flipbar{padding:6px 13px}
+ #filmstrip{display:none}
+}
+@media print{.cardTurn,#viewer[open]{display:none!important}}
 </style>
 <noscript><style>.js,.tabs,.presets,.shot .zoom{display:none!important}.alts{display:block!important}</style></noscript>
 </head>
@@ -262,7 +322,7 @@ body.viewing dialog[open]{display:block;position:fixed;left:50%;top:50%;margin:0
 <div class="cold"><svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 10h12a4 4 0 1 0-4-4M3 14h19a3 3 0 1 0-2-5M5 18h11a3 3 0 1 1-3 4"/></svg>元旦有寒潮</div>
 <p>江苏省气象台 12 月 30 日预报，31 日至元旦江河湖库阵风可达 <b>7–8 级</b>，1 日苏南清晨约 <b>−3℃</b>。湖边宜短停，乘船前先查船况。<br class="narrow"><a href="https://www.nmc.cn/publish/alarm/32000041600000_20261230090336.html" target="_blank" rel="noopener noreferrer">查看预警</a></p>
 </div>
-<div class="wrap guidebar"><p><b>怎么用</b>每个时段的 A、B、C 是同一时间的不同玩法。可以选一项，也可以整段跳过。点照片看大图，展开「走法与停车」看细节。</p><a class="textLink" href="#album">看 36 张实拍</a></div>
+<div class="wrap guidebar"><p><b>怎么用</b>每个时段的 A、B、C 是同一时间的不同玩法。可以选一项，也可以整段跳过。多图可左右滑动，或点图片上的页码切换。点图片放大，展开「走法与停车」看细节。</p><a class="textLink" href="#album">看 36 张实拍</a></div>
 <div class="routebg">
 <section class="wrap section route" id="day1">
 <div class="sectiontitle"><div><span class="kicker">1 月 1 日　/　周五</span><h2>杭州出发，沿西岸到无锡</h2></div><p>上午 8–9 点出发。按湖州、长兴、宜兴、无锡的顺序走，下午留两小时给路况和休息。</p></div>
@@ -435,7 +495,7 @@ body.viewing dialog[open]{display:block;position:fixed;left:50%;top:50%;margin:0
 <p>从杭州市区武林广场一带出发，按沿线公共地点的近似坐标，用 OSRM 静态路网估算。去程至蠡湖约 201 公里，鼋头渚经苏州湾回杭州约 198 公里。全程约 400 公里，住宿位置和绕行会影响实际距离。每段时间是规划余量，出发以实时导航为准。</p>
 <p>地图参考 <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM</a>、<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> 和 <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/" target="_blank" rel="noopener">Natural Earth</a>。只画区间主线，岛屿简绘，杭州连接段压缩。</p></div></details></section>
 <section class="wrap section" id="album">
-<div class="sectiontitle"><div><span class="kicker">沿途实拍　/　36 张</span><h2>从湖蓝到暮色</h2></div><p>照片全部选自小红书，可按地区浏览。点图放大，左右滑动看下一张，图下附拍摄地点与出处。不同季节的照片用来认路，冬季景色以当天为准。</p></div>
+<div class="sectiontitle"><div><span class="kicker">沿途实拍　/　36 张</span><h2>从湖蓝到暮色</h2></div><p>照片全部选自小红书，可按地区浏览。点图放大，左右滑动、轻点图片两侧或点下方缩略图都能切换。图下附拍摄地点与出处。不同季节的照片用来认路，冬季景色以当天为准。</p></div>
 <div class="albumFilters js" aria-label="按城市筛选实拍"><button type="button" data-filter="全部" aria-pressed="true">全部</button><button type="button" data-filter="湖州与长兴" aria-pressed="false">湖州与长兴</button><button type="button" data-filter="宜兴" aria-pressed="false">宜兴</button><button type="button" data-filter="无锡" aria-pressed="false">无锡</button><button type="button" data-filter="东岸与返程" aria-pressed="false">东岸与返程</button></div><section class="cityBlock" data-city="湖州与长兴"><h3>湖州与长兴<small>5 张</small></h3><div class="gallery"><button type="button" class="shot albumPic" data-photo="moon"  aria-label="放大查看湖州 · 月亮酒店"><img data-pic="moon" data-kind="preview" src="previews/moon.jpg" alt="湖州 · 月亮酒店" style="object-position:50% 50%" loading="eager" decoding="sync"><span class="photoTitle">湖州 · 月亮酒店</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="tree"  aria-label="放大查看湖州 · 渔人码头"><img data-pic="tree" data-kind="preview" src="previews/tree.jpg" alt="湖州 · 渔人码头" style="object-position:50% 53%" loading="eager" decoding="sync"><span class="photoTitle">湖州 · 渔人码头</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="ra14"  aria-label="放大查看月亮湾 · 帆影"><img data-pic="ra14" data-kind="preview" src="previews/ra14.jpg" alt="月亮湾 · 帆影" style="object-position:50% 52%" loading="eager" decoding="sync"><span class="photoTitle">月亮湾 · 帆影</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="cx4"  aria-label="放大查看长兴 · 车窗外的太湖"><img data-pic="cx4" data-kind="preview" src="previews/cx4.jpg" alt="长兴 · 车窗外的太湖" style="object-position:50% 50%" loading="eager" decoding="sync"><span class="photoTitle">长兴 · 车窗外的太湖</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="rx3"  aria-label="放大查看太湖 9 号公路 · 树影"><img data-pic="rx3" data-kind="preview" src="previews/rx3.jpg" alt="太湖 9 号公路 · 树影" style="object-position:50% 50%" loading="eager" decoding="sync"><span class="photoTitle">太湖 9 号公路 · 树影</span><span class="zoom" aria-hidden="true">⤢</span></button></div></section><section class="cityBlock" data-city="宜兴"><h3>宜兴<small>6 张</small></h3><div class="gallery"><button type="button" class="shot albumPic" data-photo="pot"  aria-label="放大查看宜兴 · 蜀山古南街"><img data-pic="pot" data-kind="preview" src="previews/pot.jpg" alt="宜兴 · 蜀山古南街" style="object-position:50% 32%" loading="eager" decoding="sync"><span class="photoTitle">宜兴 · 蜀山古南街</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="pots1"  aria-label="放大查看古南街 · 做壶的手艺"><img data-pic="pots1" data-kind="preview" src="previews/pots1.jpg" alt="古南街 · 做壶的手艺" style="object-position:50% 53%" loading="eager" decoding="sync"><span class="photoTitle">古南街 · 做壶的手艺</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="dp1"  aria-label="放大查看丁蜀 · 东坡书院"><img data-pic="dp1" data-kind="preview" src="previews/dp1.jpg" alt="丁蜀 · 东坡书院" style="object-position:50% 40%" loading="eager" decoding="sync"><span class="photoTitle">丁蜀 · 东坡书院</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="yx5"  aria-label="放大查看宜兴陶瓷馆 · 朱泥壶"><img data-pic="yx5" data-kind="preview" src="previews/yx5.jpg" alt="宜兴陶瓷馆 · 朱泥壶" style="object-position:50% 48%" loading="eager" decoding="sync"><span class="photoTitle">宜兴陶瓷馆 · 朱泥壶</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="fa3"  aria-label="放大查看陶二厂 · 陶板外墙"><img data-pic="fa3" data-kind="preview" src="previews/fa3.jpg" alt="陶二厂 · 陶板外墙" style="object-position:50% 50%" loading="eager" decoding="sync"><span class="photoTitle">陶二厂 · 陶板外墙</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="fb5"  aria-label="放大查看陶二厂 · 陶片细节"><img data-pic="fb5" data-kind="preview" src="previews/fb5.jpg" alt="陶二厂 · 陶片细节" style="object-position:50% 50%" loading="eager" decoding="sync"><span class="photoTitle">陶二厂 · 陶片细节</span><span class="zoom" aria-hidden="true">⤢</span></button></div></section><section class="cityBlock" data-city="无锡"><h3>无锡<small>14 张</small></h3><div class="gallery"><button type="button" class="shot albumPic" data-photo="sun"  aria-label="放大查看无锡 · 蠡湖之光"><img data-pic="sun" data-kind="preview" src="previews/sun.jpg" alt="无锡 · 蠡湖之光" style="object-position:50% 53%" loading="eager" decoding="sync"><span class="photoTitle">无锡 · 蠡湖之光</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="lhB1"  aria-label="放大查看蠡湖 · 摩天轮和落日"><img data-pic="lhB1" data-kind="preview" src="previews/lhB1.jpg" alt="蠡湖 · 摩天轮和落日" style="object-position:50% 43%" loading="eager" decoding="sync"><span class="photoTitle">蠡湖 · 摩天轮和落日</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="night"  aria-label="放大查看无锡 · 南长街"><img data-pic="night" data-kind="preview" src="previews/night.jpg" alt="无锡 · 南长街" style="object-position:50% 58%" loading="eager" decoding="sync"><span class="photoTitle">无锡 · 南长街</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="cn1"  aria-label="放大查看南长街 · 河畔红灯"><img data-pic="cn1" data-kind="preview" src="previews/cn1.jpg" alt="南长街 · 河畔红灯" style="object-position:50% 50%" loading="eager" decoding="sync"><span class="photoTitle">南长街 · 河畔红灯</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="nhC1"  aria-label="放大查看拈花湾 · 水上灯影"><img data-pic="nhC1" data-kind="preview" src="previews/nhC1.jpg" alt="拈花湾 · 水上灯影" style="object-position:50% 40%" loading="eager" decoding="sync"><span class="photoTitle">拈花湾 · 水上灯影</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="nh6"  aria-label="放大查看拈花湾 · 屋脊"><img data-pic="nh6" data-kind="preview" src="previews/nh6.jpg" alt="拈花湾 · 屋脊" style="object-position:50% 50%" loading="eager" decoding="sync"><span class="photoTitle">拈花湾 · 屋脊</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="food2"  aria-label="放大查看无锡 · 小笼与馄饨"><img data-pic="food2" data-kind="preview" src="previews/food2.jpg" alt="无锡 · 小笼与馄饨" style="object-position:50% 54%" loading="eager" decoding="sync"><span class="photoTitle">无锡 · 小笼与馄饨</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="gull"  aria-label="放大查看鼋头渚 · 船尾追浪"><img data-pic="gull" data-kind="preview" src="previews/gull.jpg" alt="鼋头渚 · 船尾追浪" style="object-position:50% 33%" loading="eager" decoding="sync"><span class="photoTitle">鼋头渚 · 船尾追浪</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="flock"  aria-label="放大查看鼋头渚 · 冬日鸥群"><img data-pic="flock" data-kind="preview" src="previews/flock.jpg" alt="鼋头渚 · 冬日鸥群" style="object-position:50% 42%" loading="eager" decoding="sync"><span class="photoTitle">鼋头渚 · 冬日鸥群</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="pavilion"  aria-label="放大查看鼋头渚 · 万方楼一带"><img data-pic="pavilion" data-kind="preview" src="previews/pavilion.jpg" alt="鼋头渚 · 万方楼一带" style="object-position:50% 50%" loading="eager" decoding="sync"><span class="photoTitle">鼋头渚 · 万方楼一带</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="bo4"  aria-label="放大查看渤公岛 · 水边步道"><img data-pic="bo4" data-kind="preview" src="previews/bo4.jpg" alt="渤公岛 · 水边步道" style="object-position:50% 35%" loading="eager" decoding="sync"><span class="photoTitle">渤公岛 · 水边步道</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="bogd1"  aria-label="放大查看渤公岛 · 树隙夕照"><img data-pic="bogd1" data-kind="preview" src="previews/bogd1.jpg" alt="渤公岛 · 树隙夕照" style="object-position:50% 50%" loading="eager" decoding="sync"><span class="photoTitle">渤公岛 · 树隙夕照</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="wpz6"  aria-label="放大查看无锡博物院 · 展柜"><img data-pic="wpz6" data-kind="preview" src="previews/wpz6.jpg" alt="无锡博物院 · 展柜" style="object-position:50% 50%" loading="eager" decoding="sync"><span class="photoTitle">无锡博物院 · 展柜</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="wpz1"  aria-label="放大查看无锡博物院 · 屋檐"><img data-pic="wpz1" data-kind="preview" src="previews/wpz1.jpg" alt="无锡博物院 · 屋檐" style="object-position:50% 50%" loading="eager" decoding="sync"><span class="photoTitle">无锡博物院 · 屋檐</span><span class="zoom" aria-hidden="true">⤢</span></button></div></section><section class="cityBlock" data-city="东岸与返程"><h3>东岸与返程<small>11 张</small></h3><div class="gallery"><button type="button" class="shot albumPic" data-photo="ea1"  aria-label="放大查看东太湖生态园 · 桥与水杉"><img data-pic="ea1" data-kind="preview" src="previews/ea1.jpg" alt="东太湖生态园 · 桥与水杉" style="object-position:50% 60%" loading="eager" decoding="sync"><span class="photoTitle">东太湖生态园 · 桥与水杉</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="szb4"  aria-label="放大查看东太湖 · 苏州湾大桥"><img data-pic="szb4" data-kind="preview" src="previews/szb4.jpg" alt="东太湖 · 苏州湾大桥" style="object-position:50% 42%" loading="eager" decoding="sync"><span class="photoTitle">东太湖 · 苏州湾大桥</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="gf1"  aria-label="放大查看光福 · 渔村湖岸"><img data-pic="gf1" data-kind="preview" src="previews/gf1.jpg" alt="光福 · 渔村湖岸" style="object-position:50% 35%" loading="eager" decoding="sync"><span class="photoTitle">光福 · 渔村湖岸</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="bridgeX1"  aria-label="放大查看苏州 · 太湖大桥"><img data-pic="bridgeX1" data-kind="preview" src="previews/bridgeX1.jpg" alt="苏州 · 太湖大桥" style="object-position:50% 50%" loading="eager" decoding="sync"><span class="photoTitle">苏州 · 太湖大桥</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="yua1"  aria-label="放大查看渔洋山 · 元旦夕照"><img data-pic="yua1" data-kind="preview" src="previews/yua1.jpg" alt="渔洋山 · 元旦夕照" style="object-position:50% 50%" loading="eager" decoding="sync"><span class="photoTitle">渔洋山 · 元旦夕照</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="nq1"  aria-label="放大查看南浔 · 水巷入暮"><img data-pic="nq1" data-kind="preview" src="previews/nq1.jpg" alt="南浔 · 水巷入暮" style="object-position:50% 50%" loading="eager" decoding="sync"><span class="photoTitle">南浔 · 水巷入暮</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="nxc5"  aria-label="放大查看南浔 · 树下水巷"><img data-pic="nxc5" data-kind="preview" src="previews/nxc5.jpg" alt="南浔 · 树下水巷" style="object-position:50% 50%" loading="eager" decoding="sync"><span class="photoTitle">南浔 · 树下水巷</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="lz3"  aria-label="放大查看小莲庄 · 冬水与小舟"><img data-pic="lz3" data-kind="preview" src="previews/lz3.jpg" alt="小莲庄 · 冬水与小舟" style="object-position:50% 50%" loading="eager" decoding="sync"><span class="photoTitle">小莲庄 · 冬水与小舟</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="lzB5"  aria-label="放大查看小莲庄 · 月洞门"><img data-pic="lzB5" data-kind="preview" src="previews/lzB5.jpg" alt="小莲庄 · 月洞门" style="object-position:50% 50%" loading="eager" decoding="sync"><span class="photoTitle">小莲庄 · 月洞门</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="nxb4"  aria-label="放大查看百间楼 · 冬夜人家"><img data-pic="nxb4" data-kind="preview" src="previews/nxb4.jpg" alt="百间楼 · 冬夜人家" style="object-position:50% 50%" loading="eager" decoding="sync"><span class="photoTitle">百间楼 · 冬夜人家</span><span class="zoom" aria-hidden="true">⤢</span></button><button type="button" class="shot albumPic" data-photo="nv1"  aria-label="放大查看南浔 · 百间楼灯影"><img data-pic="nv1" data-kind="preview" src="previews/nv1.jpg" alt="南浔 · 百间楼灯影" style="object-position:50% 50%" loading="eager" decoding="sync"><span class="photoTitle">南浔 · 百间楼灯影</span><span class="zoom" aria-hidden="true">⤢</span></button></div></section>
 </section>
 <section class="wrap section" id="prep">
@@ -454,7 +514,22 @@ body.viewing dialog[open]{display:block;position:fixed;left:50%;top:50%;margin:0
 </section>
 </main>
 <footer><div class="wrap"><span>太湖行记　·　杭州往返　/　2027 元旦</span><a href="#start">回到页首 ↑</a></div></footer>
-<dialog id="viewer"><div class="bigpic"><button class="close" data-close aria-label="关闭大图">×</button><button data-step="-1" class="prev" aria-label="上一张">‹</button><img alt="" id="large"><button data-step="1" class="next" aria-label="下一张">›</button></div><div id="credit"></div></dialog>
+<dialog id="viewer" aria-label="实景相册">
+  <div class="bigpic">
+    <button type="button" class="close" data-close aria-label="关闭大图">×</button>
+    <div id="photoStage">
+      <img id="large" alt="" draggable="false">
+      <span id="loadInfo" role="status"></span>
+    </div>
+  </div>
+  <div class="flipbar">
+    <button type="button" data-step="-1" aria-label="上一张"><span aria-hidden="true">‹</span> 上一张</button>
+    <div id="position" aria-live="polite" aria-atomic="true"></div>
+    <button type="button" data-step="1" aria-label="下一张">下一张 <span aria-hidden="true">›</span></button>
+  </div>
+  <div id="filmstrip" role="group" aria-label="选择照片"></div>
+  <div id="credit"></div>
+</dialog>
 <dialog id="navlist"><div class="bookhead"><div><span class="kicker">01.01 — 01.02　/　杭州往返</span><h2>我的清单</h2></div><button class="close" data-close aria-label="关闭导航清单">×</button></div>
 <p class="fine">这里只列你自己选的地点。留空的时段可随时回去看，点已选项可以取消。本页刷新后重新选择。</p>
 <button id="clear" class="linkbtn" hidden>清空选择</button><div id="navpoints"><section class="daylist"><h3>01.01 <span>杭州经湖州、宜兴到无锡</span></h3>
@@ -562,9 +637,10 @@ const groups=[
  ['nx','南浔古镇','约 18:15–20:30 到杭','逛水乡','经苏州湾南下，留约两小时给水乡。早到可逛小莲庄，晚到看百间楼沿河亮灯。两处选一，省下折返取车的时间。','园林走法　约 12:00 从无锡出发，14:30 左右停南门，逛小莲庄。园内另购票，冬令信息列 16:00 停止入园、16:30 闭园。约 18:15–19:30 到杭。|水巷走法　约 13:00 出发，15:15 左右停北门，从百间楼沿河走到东吊桥，再原路折返。街区免费，若等到 17:30 走，约 19:15–20:30 到杭。|若上午乘船排队久，15:15 还没到南门，就别再赶园林。亮灯时间看现场，晚饭另留时间。',['bayvia'],['nq1','lz3','nxb4','nxc5','lzB5','nv1'],['video','nx','npark']]
  ]}
 ];
-const stopPhotos=Object.fromEntries(groups.flatMap(g=>g.choices.map(c=>[c[0],c[7]])));
+const stopPhotos={};
+groups.forEach(g=>g.choices.forEach(c=>{stopPhotos[c[0]]=c[7]}));
 const cityPhotos={'湖州与长兴':['moon','tree','ra14','cx4','rx3'],'宜兴':['pot','pots1','dp1','yx5','fa3','fb5'],'无锡':['sun','lhB1','night','cn1','nhC1','nh6','food2','gull','flock','pavilion','bo4','bogd1','wpz6','wpz1'],'东岸与返程':['ea1','szb4','gf1','bridgeX1','yua1','nq1','nxc5','lz3','lzB5','nxb4','nv1']};
-const keys=Object.values(cityPhotos).flat();
+const keys=[].concat(...Object.values(cityPhotos));
 const positions={pot:32,sun:53,gull:33,tree:53,night:58,ra14:52,dp1:40,pots1:53,bo4:35,szb4:42,food2:54,fa3:50,flock:42,lhB1:43,nhC1:40,ea1:60,yx5:48,gf1:35};
 const notes=[
  '杭州到湖州约 90 公里。按 08:00 出发，给出城和停车留 1 小时 50 分钟。09:00 才走也可以，缩短湖边停留即可。',
@@ -690,24 +766,183 @@ function showState(){
  $('#feedback').textContent='';
  $('#manual').hidden=true
 }
-let current=0,viewKeys=keys,selectedCity='全部';
+let current=0, viewKeys=keys, selectedCity='全部',viewLabel='全部实拍',activeCard=null;
+const big=$('#large'), stage=$('#photoStage'), strip=$('#filmstrip'),loadInfo=$('#loadInfo');
+const wrapIndex=(i,n)=>((i%n)+n)%n;
+let loadVersion=0;
+function displayPhoto(id,description){
+ const version=++loadVersion;
+ const thumb=getSrc(id,true),full=getSrc(id);
+ // Paint the thumbnail immediately, then swap in this photo's original only.
+ big.alt=description;
+ big.dataset.pic=id;
+ big.dataset.kind='preview';
+ big.dataset.retried='true';
+ big.src=thumb;
+ loadInfo.textContent='';
+ if(full===thumb)return;
+ const high=new Image();
+ const timer=setTimeout(()=>{
+  if(version===loadVersion)loadInfo.textContent='正在加载大图';
+ },450);
+ high.onload=()=>{
+  clearTimeout(timer);
+  if(version!==loadVersion)return;
+  big.dataset.kind='large';
+  big.src=full;
+  loadInfo.textContent='';
+ };
+ high.onerror=()=>{
+  clearTimeout(timer);
+  if(version===loadVersion)loadInfo.textContent=big.naturalWidth?'正在显示预览图':'图片未加载，轻点重试';
+ };
+ high.src=full;
+}
+function updateCard(card,id){
+ const set=stopPhotos[card.dataset.group];
+ const pos=set.indexOf(id);
+ if(pos<0)return;
+ const trigger=card.querySelector('[data-photo]'),im=trigger.querySelector('img');
+ trigger.dataset.photo=id;
+ trigger.setAttribute('aria-label','放大查看'+photo[id][0]);
+ im.dataset.pic=id;im.dataset.kind='preview';delete im.dataset.retried;
+ im.alt=photo[id][0];
+ im.style.objectPosition='50% '+(positions[id]||50)+'%';
+ im.src=getSrc(id,true);
+ const control=card.querySelector('.cardTurn');
+ if(control){
+  control.querySelector('span').textContent=(pos+1)+' / '+set.length;
+  control.setAttribute('aria-label','下一张，当前第 '+(pos+1)+' 张，共 '+set.length+' 张');
+ }
+}
+function stepCard(card,dir){
+ const set=stopPhotos[card.dataset.group];
+ const i=set.indexOf(card.querySelector('[data-photo]').dataset.photo);
+ updateCard(card,set[wrapIndex(i+dir,set.length)]);
+}
+function buildStrip(){
+ strip.textContent='';
+ const frag=document.createDocumentFragment();
+ viewKeys.forEach((id,i)=>{
+  const b=document.createElement('button'),im=new Image();
+  b.type='button';b.dataset.jump=String(i);
+  b.setAttribute('aria-label','第 '+(i+1)+' 张，'+photo[id][0]);
+  im.alt='';im.draggable=false;im.dataset.pic=id;im.dataset.kind='preview';im.src=getSrc(id,true);
+  b.appendChild(im);frag.appendChild(b);
+ });
+ strip.appendChild(frag);
+}
 function view(index){
- current=(index+viewKeys.length)%viewKeys.length;
+ if(!viewKeys.length)return;
+ current=wrapIndex(index,viewKeys.length);
  const id=viewKeys[current],info=sourceInfo(id);
- const big=$('#large');
- big.dataset.pic=id;big.dataset.kind='large';delete big.dataset.retried;
- big.src=getSrc(id);big.alt=info.name;
- $('#credit').innerHTML='<strong>'+info.name+'<span>'+(current+1)+' / '+viewKeys.length+'</span></strong><div>'+info.desc+'</div><small>'+byline(id,true)+'</small>';
- all('#viewer [data-step]').forEach(el=>{el.hidden=viewKeys.length<2});
+ displayPhoto(id,info.name);
+ $('#position').innerHTML='<small>'+viewLabel+'</small>'+(current+1)+' / '+viewKeys.length;
+ $('#credit').innerHTML='<strong>'+info.name+'</strong><div>'+info.desc+'</div><small>'+byline(id,true)+'</small>';
  if(!viewer.hasAttribute('open'))viewer.showModal();
+ viewer.scrollTop=0;
+ Array.from(strip.children).forEach((b,i)=>b.setAttribute('aria-current',String(i===current)));
+ const chosen=strip.children[current];
+ if(chosen){
+  const a=strip.getBoundingClientRect(),b=chosen.getBoundingClientRect();
+  strip.scrollLeft+=b.left-a.left+(b.width-a.width)/2;
+ }
+ if(activeCard)updateCard(activeCard,id);
 }
 function openPhoto(el){
- const name=el.dataset.photo;
- const group=el.closest('[data-group]');
- viewKeys=group&&stopPhotos[group.dataset.group].length>1?stopPhotos[group.dataset.group]:
-         el.closest('#album')&&selectedCity!=='全部'?cityPhotos[selectedCity]:keys;
- view(viewKeys.indexOf(name))
+ const name=el.dataset.photo,card=el.closest('[data-group]');
+ const set=card&&stopPhotos[card.dataset.group];
+ activeCard=null;
+ if(set&&set.length>1){
+  viewKeys=set;viewLabel='景点照片';activeCard=card;
+ }else if(el.closest('#album')&&selectedCity!=='全部'){
+  viewKeys=cityPhotos[selectedCity];viewLabel=selectedCity;
+ }else if(set){
+  const city=Object.keys(cityPhotos).find(c=>cityPhotos[c].includes(name));
+  viewKeys=cityPhotos[city]||keys;viewLabel=city||'全部实拍';
+ }else{
+  viewKeys=keys;viewLabel='全部实拍';
+ }
+ buildStrip();
+ view(viewKeys.indexOf(name));
 }
+function slideGesture(zone,step){
+ let origin=null,ignoreClickUntil=0;
+ function begin(x,y){
+  origin={x,y};
+  ignoreClickUntil=0;
+ }
+ function move(x,y){
+  if(!origin)return false;
+  const dx=Math.abs(x-origin.x),dy=Math.abs(y-origin.y);
+  if(dy>10&&dy>dx){origin=null;return false}
+  return dx>=8&&dx>dy*1.2;
+ }
+ function finish(x,y,e){
+  if(!origin)return;
+  const dx=x-origin.x,dy=y-origin.y;
+  origin=null;
+  const minTravel=Math.max(18,Math.min(34,zone.clientWidth*.17));
+  if(Math.abs(dx)<minTravel||Math.abs(dx)<Math.abs(dy)*1.2)return;
+  if(e.cancelable)e.preventDefault();
+  ignoreClickUntil=Date.now()+420;
+  step(dx<0?1:-1);
+ }
+ zone.addEventListener('touchstart',e=>{
+  if(e.touches.length!==1){origin=null;return}
+  const t=e.touches[0];begin(t.clientX,t.clientY)
+ },{passive:true});
+ zone.addEventListener('touchmove',e=>{
+  if(e.touches.length!==1){origin=null;return}
+  const t=e.touches[0];
+  if(move(t.clientX,t.clientY)&&e.cancelable)e.preventDefault();
+ },{passive:false});
+ zone.addEventListener('touchend',e=>{
+  if(e.touches.length||e.changedTouches.length!==1){origin=null;return}
+  const t=e.changedTouches[0];finish(t.clientX,t.clientY,e);
+ },{passive:false});
+ zone.addEventListener('touchcancel',()=>{origin=null},{passive:true});
+ // Mouse drag uses the same thresholds without duplicating phone touch events.
+ zone.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='mouse'||e.button!==0)return;
+  begin(e.clientX,e.clientY);
+  if(zone.setPointerCapture)zone.setPointerCapture(e.pointerId);
+ });
+ zone.addEventListener('pointerup',e=>{
+  if(e.pointerType==='mouse')finish(e.clientX,e.clientY,e);
+ });
+ zone.addEventListener('pointercancel',e=>{if(e.pointerType==='mouse')origin=null});
+ zone.addEventListener('click',e=>{
+  if(e.detail!==0&&Date.now()<ignoreClickUntil){e.preventDefault();e.stopImmediatePropagation()}
+ },true);
+}
+all('.visual[data-group]').forEach(card=>{
+ const set=stopPhotos[card.dataset.group];
+ if(!set||set.length<2)return;
+ card.dataset.pages=String(set.length);
+ const control=document.createElement('button');
+ control.type='button';control.className='cardTurn';control.innerHTML='<span></span>';
+ control.addEventListener('click',()=>stepCard(card,1));
+ card.appendChild(control);
+ const trigger=card.querySelector('[data-photo]');
+ updateCard(card,trigger.dataset.photo);
+ slideGesture(trigger,dir=>stepCard(card,dir));
+});
+slideGesture(stage,dir=>view(current+dir));
+stage.addEventListener('click',e=>{
+ if(!big.naturalWidth&&big.complete){view(current);return}
+ const r=stage.getBoundingClientRect();
+ view(current+(e.clientX<r.left+r.width/2?-1:1));
+});
+$('#viewer .flipbar').addEventListener('click',e=>{
+ const b=e.target.closest('[data-step]');
+ if(b)view(current+Number(b.dataset.step));
+});
+strip.addEventListener('click',e=>{
+ const b=e.target.closest('[data-jump]');
+ if(b)view(Number(b.dataset.jump));
+});
+viewer.addEventListener('close',()=>{loadVersion++;activeCard=null});
 function filterCity(city){
  selectedCity=city;
  all('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===city)));
@@ -733,15 +968,11 @@ document.addEventListener('click',async ev=>{
  if('close' in d)b.closest('dialog').close();
  if('photo' in d)openPhoto(b);
  if('filter' in d)filterCity(d.filter);
- if('step' in d)view(current+(+d.step));
  if(b.id==='print'){nav.close();window.print()}
  if(b.id==='save'){const blob=new Blob([handout(state)],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='太湖元旦自驾清单.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),2500)}
  if(b.id==='copy'){try{await navigator.clipboard.writeText(handout(state));b.textContent='已复制 ✓';setTimeout(()=>b.textContent=state.some(Boolean)?'复制清单':'复制选项',1600)}catch(e){const t=$('#manual');t.value=handout(state);t.hidden=false;t.focus();t.select();$('#feedback').textContent='请复制下方已选中的行程。';t.scrollIntoView({block:'nearest'})}}
 });
 document.addEventListener('keydown',e=>{if(viewer.hasAttribute('open')&&['ArrowLeft','ArrowRight'].includes(e.key))view(current+(e.key==='ArrowLeft'?-1:1))});
-let startPoint;
-viewer.addEventListener('touchstart',e=>startPoint=e.touches[0].clientX,{passive:true});
-viewer.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-startPoint;if(Math.abs(dx)>68)view(current+(dx<0?1:-1))},{passive:true});
 showState()
 </script>
 </body></html>
